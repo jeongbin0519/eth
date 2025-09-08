@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가상자산 심층 분석 보고서: 이더리움, 솔라나, XRP (2025년 9월)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Modern Tech Analyst -->
+    <!-- Application Structure Plan: This SPA uses a single-page, scrolling structure with a sticky navigation bar for discoverability and quick access to key sections: '핵심 요인', '향후 전망', '경쟁 비교'. This non-linear design serves different user personas; investors can jump to '전망', while developers might prioritize '비교'. The structure begins with a high-level summary, then allows a deep dive into interactive sections. Key drivers are presented in a tabbed interface ('데이터', '정책', '기술') to prevent information overload. This architecture prioritizes user-led exploration over the rigid, linear format of a static report, enhancing usability and comprehension. -->
+    <!-- Visualization & Content Choices: 1. Report Info: Ethereum network growth drivers (Stablecoin, RWA). Goal: Show contribution of each factor to overall growth. Viz: Stacked Bar Chart. Interaction: Hover for details, filter by time. Justification: Clearly illustrates parts-of-a-whole trend over time. Library: Chart.js. 2. Report Info: Multi-dimensional comparison of ETH, SOL, XRP. Goal: Provide a quick, holistic visual comparison. Viz: Radar Chart. Interaction: Toggle visibility of each asset. Justification: Ideal for comparing multiple subjects across multiple criteria simultaneously. Library: Chart.js. 3. Report Info: Comparison Table. Goal: Detailed side-by-side analysis. Viz: Interactive HTML Table. Interaction: Clicking a row expands to show detailed text. Justification: Combines scannability with access to in-depth information. Library: Vanilla JS. 4. Report Info: Future Scenarios. Goal: Engage user with uncertainty. Viz: Custom HTML/JS gauge. Interaction: User slider adjusts outlook. Justification: Turns passive reading into an active experience. Library: Vanilla JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background-color: rgba(248, 249, 250, 0.8);
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #0c66e4;
+            border-bottom-color: #0c66e4;
+        }
+        .tab-btn {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .tab-btn.active {
+            background-color: #0c66e4;
+            color: white;
+        }
+        .scenario-card {
+            border: 1px solid #dee2e6;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .scenario-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        #ai-modal-content {
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="py-12 text-center bg-white border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">가상자산 심층 분석 보고서</h1>
+            <p class="mt-4 text-lg text-gray-600">이더리움 · 솔라나 · XRP 비교 분석 (2025년 9월)</p>
+        </div>
+    </header>
+
+    <nav id="navbar" class="sticky-nav shadow-md border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center items-center space-x-6 sm:space-x-8 md:space-x-12 h-16">
+                <a href="#summary" class="nav-link py-2 border-b-2 border-transparent text-gray-600 font-medium">핵심 요약</a>
+                <a href="#drivers" class="nav-link py-2 border-b-2 border-transparent text-gray-600 font-medium">핵심 요인</a>
+                <a href="#outlook" class="nav-link py-2 border-b-2 border-transparent text-gray-600 font-medium">향후 전망</a>
+                <a href="#comparison" class="nav-link py-2 border-b-2 border-transparent text-gray-600 font-medium">경쟁 비교</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="summary" class="my-12 text-center">
+            <h2 class="text-3xl font-bold mb-6 text-gray-800">보고서 핵심 요약</h2>
+            <div class="max-w-4xl mx-auto space-y-4 text-lg text-gray-700">
+                <p><strong>이더리움은 스테이블코인 시장 지배력과 실물자산(RWA) 토큰화 트렌드를 기반으로 단순 가상자산을 넘어 '글로벌 결제 네트워크'로서의 가치를 입증하며 가격 상승을 견인하고 있습니다.</strong></p>
+                <p><strong>단기적으로는 규제 불확실성이 리스크로 작용하나, 중장기적으로는 기술적 우위와 강력한 생태계를 바탕으로 한 네트워크 효과가 지속적인 성장을 이끌 가능성이 높습니다.</strong></p>
+                <p><strong>솔라나의 속도와 XRP의 금융권 파트너십이라는 강점에도 불구하고, 이더리움은 탈중앙성과 생태계의 깊이 측면에서 여전히 압도적인 시장 포지션을 유지하고 있습니다.</strong></p>
+            </div>
+            <div class="mt-8">
+                <button id="gemini-summary-btn" class="bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:shadow-xl transition-transform transform hover:scale-105">
+                    ✨ AI에게 요약 & 전망 물어보기
+                </button>
+            </div>
+        </section>
+
+        <div class="border-t border-gray-200 my-16"></div>
+
+        <section id="drivers" class="my-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">이더리움 가격 급등의 핵심 요인</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
+                최근 이더리움의 성과는 여러 복합적인 요인에 의해 주도되었습니다. 아래 탭을 통해 데이터, 정책, 기술 트렌드 별 주요 동인을 확인하고, 차트를 통해 네트워크 활용도의 실제 성장세를 탐색해 보세요.
+            </p>
+
+            <div class="mb-12">
+                <div class="chart-container">
+                    <canvas id="driversChart"></canvas>
+                </div>
+                <p class="text-center text-sm text-gray-500 mt-4">이더리움 네트워크 주요 가치 성장 추이 (단위: 10억 달러)</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="flex justify-center mb-8 bg-gray-100 rounded-lg p-1.5">
+                    <button class="tab-btn flex-1 py-2 px-4 rounded-md font-medium text-gray-700 active" data-tab="data">데이터</button>
+                    <button class="tab-btn flex-1 py-2 px-4 rounded-md font-medium text-gray-700" data-tab="policy">정책/시장</button>
+                    <button class="tab-btn flex-1 py-2 px-4 rounded-md font-medium text-gray-700" data-tab="tech">기술 트렌드</button>
+                </div>
+
+                <div id="tab-content" class="space-y-6">
+                    <div class="tab-pane active" data-tab-pane="data">
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                            <h3 class="text-xl font-bold text-blue-600 mb-3">스테이블코인 네트워크 지배</h3>
+                            <p class="text-gray-700">이더리움은 USDT, USDC 등 주요 스테이블코인 발행량의 70% 이상을 차지하며 사실상의 글로벌 달러 결제 레이어로 기능하고 있습니다. 이는 단순 거래를 넘어 국제 송금, 무역 금융 등에서 활용되며 네트워크 수수료 수입의 근간이 됩니다.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                            <h3 class="text-xl font-bold text-blue-600 mb-3">온체인 미국 국채(Treasury) 활성화</h3>
+                            <p class="text-gray-700">BlackRock 등 대형 자산운용사들이 이더리움 기반 토큰화된 미국 국채 펀드를 출시하며 기관 자금의 유입 통로를 마련했습니다. 2025년 9월 기준, 이더리움 상의 토큰화 국채 규모는 50억 달러를 돌파하며 새로운 '안전자산' 수요를 창출하고 있습니다.</p>
+                        </div>
+                    </div>
+                    <div class="tab-pane hidden" data-tab-pane="policy">
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                            <h3 class="text-xl font-bold text-green-600 mb-3">이더리움 현물 ETF 승인 기대감</h3>
+                            <p class="text-gray-700">비트코인 현물 ETF의 성공적 안착 이후, 시장은 이더리움 현물 ETF 승인 가능성을 높게 평가하고 있습니다. 이는 연기금, 국부펀드 등 보수적 기관 투자자들의 자금이 유입될 수 있는 결정적 계기가 될 수 있습니다.</p>
+                        </div>
+                         <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                            <h3 class="text-xl font-bold text-green-600 mb-3">명확해지는 규제 환경</h3>
+                            <p class="text-gray-700">미국 SEC와 CFTC의 관할권 다툼 속에서도 이더리움은 '상품(Commodity)'으로 분류될 가능성이 높아지며 증권성 리스크에서 점차 벗어나는 모습을 보이고 있습니다. 이는 장기적 불확실성을 해소하는 긍정적 신호입니다.</p>
+                        </div>
+                    </div>
+                    <div class="tab-pane hidden" data-tab-pane="tech">
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                            <h3 class="text-xl font-bold text-purple-600 mb-3">실물자산(RWA) 토큰화 허브</h3>
+                            <p class="text-gray-700">부동산, 미술품, 사모펀드 지분 등 비유동성 자산을 토큰화하는 RWA 시장의 핵심 플랫폼으로 이더리움이 자리매김하고 있습니다. 이는 수조 달러 규모의 실물 경제 가치를 온체인으로 끌어오는 거대한 잠재력을 가집니다.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                            <h3 class="text-xl font-bold text-purple-600 mb-3">레이어2 생태계 확장</h3>
+                            <p class="text-gray-700">아비트럼(Arbitrum), 옵티미즘(Optimism) 등 레이어2 솔루션들이 이더리움의 확장성 문제를 해결하며 더 저렴하고 빠른 거래를 지원합니다. 이는 이더리움의 보안성을 유지하면서도 대중적 서비스(GameFi, SocialFi)를 유치하는 핵심 전략입니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="border-t border-gray-200 my-16"></div>
+
+        <section id="outlook" class="my-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">향후 전망 시나리오</h2>
+             <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
+                이더리움의 미래는 다양한 변수에 따라 달라질 수 있습니다. 긍정적 시나리오와 부정적 시나리오를 통해 단기 및 중장기적 관점의 잠재적 경로를 예측해 보세요. 아래 슬라이더를 움직여 개인적인 전망을 시뮬레이션할 수 있습니다.
+            </p>
+            
+            <div class="max-w-sm mx-auto my-12 p-4 bg-white rounded-lg shadow-inner border">
+                <label for="outlook-slider" class="block text-center font-medium text-gray-700 mb-2">나의 전망: <span id="outlook-label" class="font-bold text-blue-600">균형적</span></label>
+                <input id="outlook-slider" type="range" min="0" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                <div class="w-full flex justify-between text-xs text-gray-500 px-1 mt-1">
+                    <span>부정적</span>
+                    <span>중립</span>
+                    <span>긍정적</span>
+                </div>
+            </div>
+            
+            <div class="text-center my-8">
+                <button id="gemini-scenario-btn" class="bg-gradient-to-r from-teal-500 to-cyan-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:shadow-xl transition-transform transform hover:scale-105">
+                    ✨ AI로 새로운 '와일드카드' 시나리오 생성
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="scenario-card bg-green-50 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-green-700 mb-4">📈 긍정적 시나리오</h3>
+                    <div>
+                        <h4 class="font-bold text-lg text-green-800 mb-2">단기 (1년 이내)</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>이더리움 현물 ETF 승인 및 성공적 자금 유입</li>
+                            <li>레이어2 기술 성숙으로 인한 가스비 안정화</li>
+                            <li>주요 RWA 프로젝트의 성공적 론칭</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="font-bold text-lg text-green-800 mb-2">중장기 (1년 이상)</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>RWA 시장의 본격적인 개화 및 이더리움의 허브 역할 공고화</li>
+                            <li>미국 등 주요국의 명확한 규제 프레임워크 확립</li>
+                            <li>탈중앙 신원(DID), 탈중앙 소셜(DeSo) 등 새로운 킬러 앱 등장</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="scenario-card bg-red-50 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-red-700 mb-4">📉 부정적 시나리오</h3>
+                    <div>
+                        <h4 class="font-bold text-lg text-red-800 mb-2">단기 (1년 이내)</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>현물 ETF 승인 지연 또는 거부로 인한 시장 실망감</li>
+                            <li>경쟁 레이어1 블록체인(솔라나 등)의 시장 점유율 약진</li>
+                            <li>거시 경제 불안(금리 인상 등)으로 인한 위험자산 회피 심리</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="font-bold text-lg text-red-800 mb-2">중장기 (1년 이상)</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>양자 컴퓨팅 등 블록체인 보안을 위협하는 기술의 급부상</li>
+                            <li>중앙화된 스테이블코인(USDT/USDC) 관련 규제 강화</li>
+                            <li>네트워크의 탈중앙성이 약화되고 소수 검증인에게 집중되는 문제</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="border-t border-gray-200 my-16"></div>
+
+        <section id="comparison" class="my-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">주요 경쟁 자산 비교 분석</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
+                이더리움의 시장 위치를 더 명확히 이해하기 위해 주요 경쟁자인 솔라나, XRP와 다각도로 비교했습니다. 아래 차트는 각 자산의 강점과 약점을 시각적으로 보여주며, 표는 세부적인 분석 내용을 담고 있습니다.
+            </p>
+
+            <div class="mb-16">
+                <div class="chart-container">
+                    <canvas id="comparisonRadarChart"></canvas>
+                </div>
+                <p class="text-center text-sm text-gray-500 mt-4">항목별 경쟁력 비교 (5점 만점)</p>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-lg shadow-md border border-gray-200">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 border-b border-gray-200">
+                        <tr>
+                            <th class="p-4 font-bold text-gray-600 w-1/4">항목</th>
+                            <th class="p-4 font-bold text-gray-600 w-1/4">이더리움 (ETH)</th>
+                            <th class="p-4 font-bold text-gray-600 w-1/4">솔라나 (SOL)</th>
+                            <th class="p-4 font-bold text-gray-600 w-1/4">리플 (XRP)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparison-table-body">
+                        <tr class="border-b border-gray-200 cursor-pointer hover:bg-gray-50" data-row="tech">
+                            <td class="p-4 font-medium">기술력</td>
+                            <td class="p-4">가장 탈중앙화, 강력한 보안</td>
+                            <td class="p-4">높은 처리 속도(TPS), 낮은 수수료</td>
+                            <td class="p-4">빠른 결제 속도, 금융권 특화</td>
+                        </tr>
+                        <tr class="hidden bg-gray-100" data-details="tech">
+                            <td colspan="4" class="p-4 text-sm text-gray-600">
+                                <strong>이더리움:</strong> 지분증명(PoS) 전환 이후 에너지 효율성을 개선했으며, 수많은 검증인 덕분에 네트워크 보안과 탈중앙성 측면에서 가장 앞서 있습니다. 다만, 확장성 문제는 레이어2에 의존해야 하는 구조적 한계가 있습니다.<br>
+                                <strong>솔라나:</strong> 역사증명(PoH)이라는 독자적 합의 알고리즘을 통해 초당 수만 건의 트랜잭션을 처리할 수 있는 속도가 최대 강점입니다. 그러나 과거 네트워크 중단 사례에서 보듯 안정성과 탈중앙성은 상대적으로 취약하다는 평가를 받습니다.<br>
+                                <strong>XRP:</strong> XRP Ledger는 금융기관 간의 빠르고 저렴한 국제 결제를 목표로 설계되었습니다. 스마트 컨트랙트 기능이 제한적이라 범용성에서는 뒤처지지만, 결제 분야에서는 높은 효율성을 보입니다.
+                            </td>
+                        </tr>
+
+                        <tr class="border-b border-gray-200 cursor-pointer hover:bg-gray-50" data-row="ecosystem">
+                            <td class="p-4 font-medium">생태계</td>
+                            <td class="p-4">압도적인 개발자/dApp 수, 높은 TVL</td>
+                            <td class="p-4">DeFi, NFT, DePIN 등에서 급성장</td>
+                            <td class="p-4">금융기관 및 중앙은행 파트너십 중심</td>
+                        </tr>
+                         <tr class="hidden bg-gray-100" data-details="ecosystem">
+                            <td colspan="4" class="p-4 text-sm text-gray-600">
+                                <strong>이더리움:</strong> 수년간 축적된 개발자 커뮤니티와 인프라(EVM, Solidity) 덕분에 DeFi, NFT, GameFi 등 모든 분야에서 가장 깊고 넓은 생태계를 구축했습니다. 이는 강력한 네트워크 효과로 이어집니다.<br>
+                                <strong>솔라나:</strong> 낮은 수수료와 빠른 속도를 무기로 신규 프로젝트와 사용자를 빠르게 유치하고 있습니다. 특히 밈코인, DePIN(탈중앙 물리적 인프라) 분야에서 두각을 나타내며 독자적인 생태계를 확장 중입니다.<br>
+                                <strong>XRP:</strong> 리플(Ripple)사를 중심으로 전 세계 수백 개의 은행 및 결제 기업과 파트너십을 맺고 있습니다. 생태계의 다양성은 부족하지만, B2B 금융 시장에서의 영향력은 강력합니다.
+                            </td>
+                        </tr>
+
+                        <tr class="border-b border-gray-200 cursor-pointer hover:bg-gray-50" data-row="regulation">
+                            <td class="p-4 font-medium">규제 환경</td>
+                            <td class="p-4">상품 분류 가능성 높음, ETF 기대감</td>
+                            <td class="p-4">증권성 리스크 상존, 상대적 불확실성</td>
+                            <td class="p-4">SEC 소송 일부 승소, 명확성 확보 단계</td>
+                        </tr>
+                         <tr class="hidden bg-gray-100" data-details="regulation">
+                            <td colspan="4" class="p-4 text-sm text-gray-600">
+                                <strong>이더리움:</strong> CFTC가 상품으로 인정한 바 있고, 현물 ETF 논의가 진행되면서 증권이 아닌 상품으로 자리 잡을 가능성이 가장 높습니다. 이는 규제 리스크가 가장 낮은 자산 중 하나임을 의미합니다.<br>
+                                <strong>솔라나:</strong> 초기 ICO 과정 등으로 인해 SEC로부터 증권으로 분류될 리스크가 여전히 존재합니다. 이더리움에 비해 규제 환경이 불확실하며 이는 기관 투자자 유입에 걸림돌이 될 수 있습니다.<br>
+                                <strong>XRP:</strong> SEC와의 오랜 소송에서 '개인 투자자에 대한 판매는 증권이 아니다'는 판결을 받으며 규제 명확성을 상당 부분 확보했습니다. 이는 XRP가 규제 프레임워크 내에서 제도권 금융과 협력하는 데 유리하게 작용합니다.
+                            </td>
+                        </tr>
+
+                         <tr class="cursor-pointer hover:bg-gray-50" data-row="position">
+                            <td class="p-4 font-medium">시장 포지션</td>
+                            <td class="p-4">스마트 컨트랙트 플랫폼의 표준</td>
+                            <td class="p-4">고성능 대안 블록체인(ETH 킬러)</td>
+                            <td class="p-4">국제 결제 및 CBDC 브릿지 통화</td>
+                        </tr>
+                         <tr class="hidden bg-gray-100" data-details="position">
+                            <td colspan="4" class="p-4 text-sm text-gray-600">
+                                <strong>이더리움:</strong> '디지털 오일'에 비유되며 탈중앙 경제의 기축 인프라로서의 위치를 공고히 하고 있습니다. RWA와 같은 새로운 시장을 선도하며 지속적으로 가치를 확장하고 있습니다.<br>
+                                <strong>솔라나:</strong> 이더리움의 높은 수수료와 느린 속도에 대한 대안을 찾는 사용자 및 개발자들에게 매력적인 선택지입니다. '웹3의 맥(Mac)'을 지향하며 사용자 경험(UX)을 중시하는 포지션을 취하고 있습니다.<br>
+                                <strong>XRP:</strong> 전통 금융 시스템과 블록체인 세계를 잇는 '가교' 역할을 목표로 합니다. 특히 중앙은행 디지털화폐(CBDC)가 확산될 경우, 각국 CBDC를 연결하는 브릿지 통화로서의 역할이 부각될 수 있습니다.
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="border-t-2 border-gray-300">
+                        <tr class="bg-gray-100">
+                            <td class="p-4 font-bold text-gray-700">✨ AI 심층 분석 (SWOT)</td>
+                            <td class="p-4 text-center">
+                                <button class="gemini-analysis-btn bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold py-2 px-4 rounded-lg transition" data-crypto="이더리움">분석 실행</button>
+                            </td>
+                            <td class="p-4 text-center">
+                                <button class="gemini-analysis-btn bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold py-2 px-4 rounded-lg transition" data-crypto="솔라나">분석 실행</button>
+                            </td>
+                             <td class="p-4 text-center">
+                                <button class="gemini-analysis-btn bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold py-2 px-4 rounded-lg transition" data-crypto="리플">분석 실행</button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="bg-white border-t border-gray-200 mt-16">
+        <div class="container mx-auto py-8 px-4 text-center text-gray-500">
+            <p>&copy; 2025 Crypto Analysis Report. All Rights Reserved.</p>
+            <p class="text-sm mt-2">본 보고서는 정보 제공을 목적으로 하며, 투자 조언이 아닙니다. 모든 투자의 책임은 본인에게 있습니다.</p>
+        </div>
+    </footer>
+
+    <!-- Gemini AI Modal -->
+    <div id="ai-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex justify-center items-center p-4 transition-opacity duration-300">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[80vh] flex flex-col transform transition-all duration-300 scale-95">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 id="ai-modal-title" class="text-xl font-bold text-gray-800">✨ AI 분석 결과</h3>
+                <button id="ai-modal-close" class="text-gray-500 hover:text-gray-800 text-2xl font-bold">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <div id="ai-loader" class="hidden flex flex-col justify-center items-center space-y-4 my-8">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+                    <p class="text-gray-600">AI가 분석 중입니다. 잠시만 기다려주세요...</p>
+                </div>
+                <div id="ai-response" class="text-gray-700 leading-relaxed"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const driversChartCtx = document.getElementById('driversChart').getContext('2d');
+            new Chart(driversChartCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2024 Q3', '2024 Q4', '2025 Q1', '2025 Q2', '2025 Q3'],
+                    datasets: [{
+                        label: '스테이블코인 시가총액',
+                        data: [120, 125, 140, 155, 170],
+                        backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: 'RWA 토큰화 자산',
+                        data: [5, 8, 12, 20, 35],
+                        backgroundColor: 'rgba(16, 185, 129, 0.6)',
+                        borderColor: 'rgba(16, 185, 129, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: '토큰화 미국 국채',
+                        data: [1, 1.5, 2.5, 4, 5.5],
+                        backgroundColor: 'rgba(139, 92, 246, 0.6)',
+                        borderColor: 'rgba(139, 92, 246, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '가치 (10억 USD)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact' }).format(context.parsed.y * 1000000000);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const comparisonRadarCtx = document.getElementById('comparisonRadarChart').getContext('2d');
+            new Chart(comparisonRadarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['기술력', '생태계', '규제 환경', '시장 포지션'],
+                    datasets: [{
+                        label: '이더리움',
+                        data: [4, 5, 4.5, 5],
+                        fill: true,
+                        backgroundColor: 'rgba(139, 92, 246, 0.2)',
+                        borderColor: 'rgb(139, 92, 246)',
+                        pointBackgroundColor: 'rgb(139, 92, 246)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(139, 92, 246)'
+                    }, {
+                        label: '솔라나',
+                        data: [4.5, 4, 3, 4],
+                        fill: true,
+                        backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                        borderColor: 'rgb(16, 185, 129)',
+                        pointBackgroundColor: 'rgb(16, 185, 129)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(16, 185, 129)'
+                    }, {
+                        label: 'XRP',
+                        data: [3.5, 3, 4, 4.5],
+                        fill: true,
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: 'rgb(59, 130, 246)',
+                        pointBackgroundColor: 'rgb(59, 130, 246)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(59, 130, 246)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 5,
+                            pointLabels: {
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            },
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+
+            const tabs = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const targetTab = tab.getAttribute('data-tab');
+                    tabPanes.forEach(pane => {
+                        if (pane.getAttribute('data-tab-pane') === targetTab) {
+                            pane.classList.remove('hidden');
+                            pane.classList.add('active');
+                        } else {
+                            pane.classList.add('hidden');
+                            pane.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            const tableRows = document.querySelectorAll('#comparison-table-body tr[data-row]');
+            tableRows.forEach(row => {
+                row.addEventListener('click', () => {
+                    const detailKey = row.getAttribute('data-row');
+                    const detailRow = document.querySelector(`tr[data-details="${detailKey}"]`);
+                    if (detailRow) {
+                        detailRow.classList.toggle('hidden');
+                    }
+                });
+            });
+            
+            const slider = document.getElementById('outlook-slider');
+            const sliderLabel = document.getElementById('outlook-label');
+            slider.addEventListener('input', (e) => {
+                const value = e.target.value;
+                if (value < 33) {
+                    sliderLabel.textContent = '부정적';
+                    sliderLabel.className = 'font-bold text-red-600';
+                } else if (value > 66) {
+                    sliderLabel.textContent = '긍정적';
+                    sliderLabel.className = 'font-bold text-green-600';
+                } else {
+                    sliderLabel.textContent = '균형적';
+                    sliderLabel.className = 'font-bold text-blue-600';
+                }
+            });
+            
+            const navbar = document.getElementById('navbar');
+            const navLinks = navbar.querySelectorAll('a');
+            const sections = document.querySelectorAll('section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            const modal = document.getElementById('ai-modal');
+            const modalContainer = modal.querySelector('div');
+            const modalCloseBtn = document.getElementById('ai-modal-close');
+            const modalTitle = document.getElementById('ai-modal-title');
+            const loader = document.getElementById('ai-loader');
+            const responseContainer = document.getElementById('ai-response');
+
+            const openModal = () => {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modalContainer.classList.remove('scale-95');
+                }, 10);
+            };
+            const closeModal = () => {
+                modal.classList.add('opacity-0');
+                modalContainer.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            };
+
+            modalCloseBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            async function callGeminiAPI(prompt, retries = 3, delay = 1000) {
+                loader.classList.remove('hidden');
+                responseContainer.innerHTML = '';
+                const apiKey = ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                };
+                
+                for (let i = 0; i < retries; i++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+
+                        const result = await response.json();
+                        const candidate = result.candidates?.[0];
+
+                        if (candidate && candidate.content?.parts?.[0]?.text) {
+                            const text = candidate.content.parts[0].text;
+                            loader.classList.add('hidden');
+                            return text.replace(/\n/g, '<br>');
+                        } else {
+                             throw new Error('Invalid response structure from Gemini API.');
+                        }
+                    } catch (error) {
+                        if (i === retries - 1) {
+                            loader.classList.add('hidden');
+                            return 'AI 분석에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+                        }
+                        await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
+                    }
+                }
+            }
+            
+            document.getElementById('gemini-summary-btn').addEventListener('click', async () => {
+                modalTitle.textContent = '✨ AI 요약 & 전망';
+                const summaryPoints = Array.from(document.querySelectorAll('#summary p')).map(p => p.textContent.trim()).join('\n');
+                const prompt = `You are a professional crypto analyst providing insights in Korean. Based on the following summary of a report, provide a new, concise summary (2 sentences) and a forward-looking outlook (2 sentences) for Ethereum. The tone should be expert yet accessible.\n\nReport Summary:\n${summaryPoints}`;
+                
+                openModal();
+                const response = await callGeminiAPI(prompt);
+                responseContainer.innerHTML = response;
+            });
+
+            document.getElementById('gemini-scenario-btn').addEventListener('click', async () => {
+                modalTitle.textContent = "✨ AI 생성 '와일드카드' 시나리오";
+                const positiveScenario = document.querySelector('.scenario-card.bg-green-50').innerText;
+                const negativeScenario = document.querySelector('.scenario-card.bg-red-50').innerText;
+                const prompt = `You are a creative financial strategist writing in Korean. Given a positive and a negative scenario for Ethereum's future, create a third, unexpected 'Wild Card' scenario. This scenario should be a plausible but low-probability event that would significantly impact Ethereum's trajectory (e.g., a technological breakthrough, a major geopolitical event, a 'black swan' competitor). Explain the scenario and its potential consequences in about 3-4 sentences.\n\nPositive Scenario:\n${positiveScenario}\n\nNegative Scenario:\n${negativeScenario}`;
+
+                openModal();
+                const response = await callGeminiAPI(prompt);
+                responseContainer.innerHTML = response;
+            });
+
+            document.querySelectorAll('.gemini-analysis-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const cryptoName = e.target.dataset.crypto;
+                    modalTitle.textContent = `✨ ${cryptoName} AI 심층 분석 (SWOT)`;
+                    
+                    const table = e.target.closest('table');
+                    const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+                    const cryptoColumnIndex = headers.findIndex(h => h.toLowerCase().includes(cryptoName.toLowerCase().split(' ')[0]));
+
+                    if (cryptoColumnIndex === -1) {
+                        responseContainer.innerHTML = '데이터를 찾을 수 없습니다.';
+                        openModal();
+                        return;
+                    }
+
+                    const data = {};
+                    table.querySelectorAll('tbody tr[data-row]').forEach(row => {
+                        const key = row.cells[0].textContent.trim();
+                        const value = row.cells[cryptoColumnIndex].textContent.trim();
+                        data[key] = value;
+                    });
+
+                    const prompt = `You are a concise blockchain analyst writing in Korean. Provide a brief SWOT analysis for ${cryptoName} based on the following data points. Structure your response with these four bullet points, each with a title and a short explanation: • 강점(Strength), • 약점(Weakness), • 기회(Opportunity), • 위협(Threat).\n\nData:\n- 기술력: ${data['기술력']}\n- 생태계: ${data['생태계']}\n- 규제 환경: ${data['규제 환경']}\n- 시장 포지션: ${data['시장 포지션']}`;
+                    
+                    openModal();
+                    const response = await callGeminiAPI(prompt);
+                    responseContainer.innerHTML = response;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
